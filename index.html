@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나를 지키는 용기 교실 - 아동학대 예방교육 (확장판)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+    background:linear-gradient(160deg,#fff7ef 0%,#f0f7ff 50%,#f3fff4 100%);
+    color:#3a3550; line-height:1.6; }
+  .wrap { max-width:860px; margin:0 auto; padding:24px 16px 60px; }
+  header { text-align:center; padding:36px 16px 20px; }
+  .badge { display:inline-block; background:#3a4a6b; color:#ffe066;
+    font-size:13px; letter-spacing:2px; padding:6px 16px; border-radius:20px; font-weight:bold; }
+  h1 { font-size:33px; margin:14px 0 10px; color:#2c3a5c; }
+  .subtitle { font-size:16px; color:#6b7694; max-width:620px; margin:0 auto; }
+
+  .gauge-box { background:#fff; border-radius:20px; padding:18px 22px; margin:24px 0;
+    box-shadow:0 4px 14px rgba(70,90,140,.1); text-align:center; }
+  .gauge-title { font-weight:bold; color:#4a6aa8; margin-bottom:10px; }
+  .gauge-bar { height:22px; background:#eef1f8; border-radius:12px; overflow:hidden; }
+  .gauge-fill { height:100%; width:0%; border-radius:12px;
+    background:linear-gradient(90deg,#ffb74d,#81c784,#64b5f6); transition:width .6s ease; }
+  .stars { font-size:24px; margin-top:8px; letter-spacing:4px; }
+
+  nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px; }
+  nav a { text-decoration:none; background:#fff; color:#4a6aa8; font-weight:bold;
+    padding:9px 13px; border-radius:20px; font-size:13px;
+    box-shadow:0 2px 8px rgba(70,90,140,.12); transition:.2s; }
+  nav a:hover { background:#4a6aa8; color:#fff; }
+
+  section { background:#fff; border-radius:24px; padding:30px 26px; margin:26px 0;
+    box-shadow:0 6px 18px rgba(70,90,140,.08); }
+  .mission-tag { display:inline-block; background:#edf3fd; color:#3b6bc4; font-weight:bold;
+    font-size:12px; letter-spacing:2px; padding:5px 14px; border-radius:16px; }
+  section h2 { font-size:25px; margin:10px 0 16px; color:#2c3a5c; }
+
+  .speech { display:flex; gap:14px; align-items:flex-start; background:#f4f9ff;
+    border-radius:16px; padding:16px 18px; margin-bottom:20px; }
+  .speech .face { font-size:40px; }
+  .speech p { font-size:15px; }
+  .speech b { color:#3b6bc4; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:12px; margin:14px 0 20px; }
+  .kcard { background:#fbfcff; border:2px solid #e3eaf7; border-radius:16px;
+    padding:16px 12px; text-align:center; }
+  .kcard .ico { font-size:30px; }
+  .kcard h3 { font-size:15.5px; margin:6px 0 4px; color:#3b6bc4; }
+  .kcard p { font-size:13px; color:#71809e; }
+
+  .heart-box { background:linear-gradient(135deg,#fff4f6,#fff9ec); border:2px solid #ffd3dd;
+    border-radius:16px; padding:18px 20px; margin:16px 0; text-align:center; }
+  .heart-box b { color:#e05a7a; font-size:17px; }
+  .heart-box p { font-size:14.5px; margin-top:6px; }
+
+  .tip { background:#fff6e0; border-left:5px solid #ffc94d; border-radius:10px;
+    padding:12px 16px; font-size:14px; margin:16px 0; }
+
+  .btn { display:inline-block; border:none; cursor:pointer; font-weight:bold;
+    background:linear-gradient(90deg,#64b5f6,#81c784); color:#fff;
+    padding:12px 26px; border-radius:24px; font-size:15px; transition:.2s; }
+  .btn:hover { transform:scale(1.05); }
+  .btn.sub { background:#eef3fb; color:#3b6bc4; }
+  .btn:disabled { background:#cfd6e6; cursor:default; transform:none; }
+  .done-msg { color:#e8832c; font-weight:bold; margin-top:10px; display:none; }
+  .score { font-weight:bold; color:#3b6bc4; font-size:16px; margin:10px 0; }
+  .feed { font-size:14.5px; min-height:40px; margin:8px 0; }
+
+  .choice { display:block; width:100%; text-align:left; background:#fbfcff;
+    border:2px solid #e3eaf7; border-radius:14px; padding:13px 16px;
+    font-size:15px; margin:8px 0; cursor:pointer; transition:.15s; }
+  .choice:hover { border-color:#9bbcf0; }
+  .choice.ok { border-color:#43c66f; background:#ecfbf1; }
+  .choice.no { border-color:#ff8fa3; background:#fff0f3; }
+  .explain { font-size:14px; margin:6px 0 14px; display:none; }
+
+  .helpQ { background:linear-gradient(135deg,#f4f9ff,#fffaf0); border-radius:16px;
+    padding:22px 16px; text-align:center; margin:12px 0; }
+  .helpQ .big { font-size:40px; }
+  .helpQ .qt { font-size:17px; font-weight:bold; margin-top:6px; color:#2c3a5c; }
+  .opts { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  @media (max-width:560px){ .opts{ grid-template-columns:1fr; } }
+  .opts button { border:2px solid #e3eaf7; background:#fff; border-radius:14px;
+    padding:14px 8px; font-size:14.5px; font-weight:bold; color:#2c3a5c; cursor:pointer; }
+  .opts button:hover { border-color:#64b5f6; background:#f4f9ff; }
+  .flash-ok { background:#ecfbf1 !important; border-color:#43c66f !important; }
+  .flash-no { background:#fff0f3 !important; border-color:#ff8fa3 !important; }
+
+  .gameCard { background:#fbfcff; border:2px solid #e3eaf7; border-radius:16px;
+    padding:24px 18px; text-align:center; font-size:17px; font-weight:bold; min-height:100px; margin:14px 0; }
+  .bigBtns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .bigBtns button { border:none; cursor:pointer; font-weight:bold; font-size:16px;
+    padding:15px 30px; border-radius:14px; transition:.15s; }
+  .sbA { background:#e8f6e3; color:#3d6b2a; border:2px solid #b5dfa4 !important; }
+  .sbB { background:#fdeaea; color:#c04545; border:2px solid #f3b1b1 !important; }
+  .bigBtns button:hover { transform:scale(1.05); }
+
+  textarea, input[type=text] { width:100%; border:2px solid #e3eaf7; border-radius:12px;
+    padding:12px; font-size:15px; font-family:inherit; resize:vertical; margin:6px 0 14px; }
+  textarea:focus, input:focus { outline:none; border-color:#9bbcf0; }
+
+  .bell-q { background:#fbfcff; border:2px solid #e3eaf7; border-radius:13px; padding:13px 15px; margin:9px 0; }
+  .bell-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .bell-row input { flex:1; min-width:150px; margin:0; }
+  .bell-row .btn { padding:9px 15px; font-size:13.5px; }
+  .bell-feed { font-size:13.5px; min-height:18px; margin-top:5px; }
+
+  .speed-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .timer { font-size:21px; font-weight:bold; color:#fff; background:#64b5f6; padding:6px 18px; border-radius:13px; }
+  .timer.danger { background:#ff8fa3; animation:blink .5s infinite alternate; }
+  @keyframes blink { from{opacity:1} to{opacity:.55} }
+  .combo { font-weight:bold; color:#e8832c; font-size:15px; min-height:22px; }
+
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px; }
+  .tags label { background:#fbfcff; border:2px solid #e3eaf7; border-radius:20px;
+    padding:8px 14px; font-size:14px; cursor:pointer; user-select:none; }
+  .tags input { display:none; }
+  .tags label:has(input:checked) { background:#64b5f6; color:#fff; border-color:#64b5f6; }
+
+  #courageCard { display:none; background:linear-gradient(135deg,#fffaf0,#f0f7ff);
+    border:3px dashed #ffc94d; border-radius:18px; padding:24px; text-align:center; margin-top:18px; }
+  #courageCard h3 { color:#d2771e; margin-bottom:10px; }
+
+  .phone-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:14px 0; }
+  .phone { background:#fff; border:2px solid #cfe0f5; border-radius:16px; padding:16px; text-align:center; }
+  .phone .num { font-size:26px; font-weight:bold; color:#2c5aa0; }
+  .phone h3 { font-size:15px; color:#3b6bc4; margin:4px 0; }
+  .phone p { font-size:12.5px; color:#71809e; }
+
+  footer { text-align:center; color:#8d97ae; font-size:13px; margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge">SPECIAL MISSION · GRADE 4</span>
+  <h1>🌈 나를 지키는 용기 교실</h1>
+  <p class="subtitle">가정폭력과 아동학대가 무엇인지 알고, 힘들 때 어디에서 어떻게 도움을 받을 수 있는지 함께 배워요. 가장 중요한 한 가지 — <b>그건 절대 여러분의 잘못이 아니에요.</b></p>
+</header>
+
+<div class="gauge-box">
+  <div class="gauge-title">🌱 나의 용기 게이지 — 미션을 완료하고 별 8개를 모아 보세요!</div>
+  <div class="gauge-bar"><div class="gauge-fill" id="gauge"></div></div>
+  <div class="stars" id="starBox">☆☆☆☆☆☆☆☆</div>
+</div>
+
+<nav>
+  <a href="#m1">📚 알아보기</a>
+  <a href="#m2">🔎 신호 찾기</a>
+  <a href="#m3">📞 도움 지도</a>
+  <a href="#m4">🤝 선택 미션</a>
+  <a href="#m5">🧠 OX 확인</a>
+  <a href="#m6">🔔 낱말 골든벨</a>
+  <a href="#m7">⚡ 스피드 복습</a>
+  <a href="#m8">💌 용기 카드</a>
+</nav>
+
+<!-- ===== MISSION 01 ===== -->
+<section id="m1">
+  <span class="mission-tag">MISSION 01 · 알아보기</span>
+  <h2>가정폭력과 아동학대란 무엇일까요?</h2>
+  <div class="speech"><div class="face">🐻</div>
+    <p><b>안녕! 나는 용기 곰 포근이야.</b><br>
+    <b>가정폭력</b>은 가족 구성원 사이에서 일어나는 폭력을 말해요. 그리고 어른이 아동(18세 미만)의 몸과 마음을 다치게 하거나, 돌보지 않고 내버려 두는 것을 <b>아동학대</b>라고 해요.
+    "맞을 짓을 했으니까"라는 말은 틀렸어요. <b>훈육이라는 이름이라도 아이를 다치게 하면 안 되고</b>, 우리나라 법도 아동을 때리는 것을 금지하고 있어요.</p></div>
+
+  <h3 style="margin-bottom:6px; color:#3b6bc4;">🔍 아동학대의 네 가지 모습</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">✋</div><h3>신체 학대</h3><p>때리기, 꼬집기, 밀치기, 물건 던지기 등 몸을 다치게 하는 것</p></div>
+    <div class="kcard"><div class="ico">💔</div><h3>정서 학대</h3><p>"너 같은 건 필요 없어" 같은 심한 말, 겁주기, 무시하기 등 마음을 다치게 하는 것</p></div>
+    <div class="kcard"><div class="ico">🚫</div><h3>성 학대</h3><p>싫다고 해도 몸을 함부로 만지거나 부끄러운 것을 보게 하는 것</p></div>
+    <div class="kcard"><div class="ico">🍚</div><h3>방임</h3><p>밥을 주지 않거나, 아파도 병원에 데려가지 않고, 학교에 보내지 않고 내버려 두는 것</p></div>
+  </div>
+
+  <div class="heart-box">
+    <b>💗 꼭 기억해요, 세 가지!</b>
+    <p>1️⃣ 폭력은 <b>어떤 이유로도 괜찮지 않아요.</b> &nbsp; 2️⃣ 학대를 당하는 건 <b>절대 내 잘못이 아니에요.</b> &nbsp; 3️⃣ 말하는 것은 고자질이 아니라 <b>나와 가족을 지키는 용기</b>예요.</p>
+  </div>
+  <div class="tip">💬 가족 사이에 일어난 일이라도, 다른 가족(예: 엄마, 형제)이 폭력을 당하는 것을 <b>보는 것만으로도</b> 아이의 마음은 다쳐요. 그것도 도움을 요청해야 하는 일이에요.</div>
+
+  <button class="btn" onclick="complete(1,this)">알아보기 미션 완료! ⭐</button>
+  <div class="done-msg" id="d1">🎉 첫 번째 별을 획득했어요!</div>
+</section>
+
+<!-- ===== MISSION 02 ===== -->
+<section id="m2">
+  <span class="mission-tag">MISSION 02 · 관찰하기</span>
+  <h2>도움이 필요한 신호 찾기 🔎</h2>
+  <p>10가지 상황을 읽고 더 바른 생각을 골라 보세요. <b>8개 이상</b> 맞히면 별 획득!</p>
+  <div id="sigBox"></div>
+  <p class="score" id="sigScore"></p>
+  <button class="btn sub" onclick="initSig()">다시 도전 ↻ (보기 순서가 바뀌어요)</button>
+  <div class="done-msg" id="d2">🎉 두 번째 별을 획득했어요!</div>
+</section>
+
+<!-- ===== MISSION 03 ===== -->
+<section id="m3">
+  <span class="mission-tag">MISSION 03 · 도움 지도</span>
+  <h2>어디에서 도움을 받을 수 있을까요? 📞</h2>
+  <div class="phone-grid">
+    <div class="phone"><div class="num">112</div><h3>경찰 (아동학대 신고)</h3><p>위험하고 급할 때 가장 먼저! 아동학대 신고도 112예요.</p></div>
+    <div class="phone"><div class="num">129</div><h3>보건복지상담센터</h3><p>학대·돌봄에 대해 상담하고 도움을 받아요.</p></div>
+    <div class="phone"><div class="num">1388</div><h3>청소년 상담 전화</h3><p>고민이 있을 때 24시간 전화·문자로 이야기할 수 있어요.</p></div>
+    <div class="phone"><div class="num">🏫</div><h3>믿을 수 있는 어른</h3><p>담임·보건·상담 선생님, 친척 어른도 나를 도울 수 있어요.</p></div>
+  </div>
+  <div class="tip">💬 전화가 어려우면 <b>문자·쪽지</b>로도 알릴 수 있고, 한 번 말해서 해결되지 않으면 <b>다른 어른에게 또</b> 말해도 괜찮아요. 신고한 사람이 누구인지는 <b>비밀로 보호</b>돼요.</div>
+
+  <h3 style="margin:12px 0 4px; color:#3b6bc4;">🎮 연결 게임 — 누구에게 도움을 요청할까?</h3>
+  <p>총 20문항 중 매번 <b>10문제</b>가 무작위로 나와요. <b>8개 이상</b> 맞히면 별 획득! 다시 하면 새 문제가 나와요.</p>
+  <div class="helpQ" id="hQ"><div class="big">📞</div><div class="qt">시작 버튼을 눌러 주세요!</div></div>
+  <div class="opts" id="hOpts"></div>
+  <p class="feed" id="hFeed"></p>
+  <p class="score" id="hScore"></p>
+  <button class="btn" id="hStart" onclick="initHelp()">연결 게임 시작! ▶</button>
+  <div class="done-msg" id="d3">🎉 세 번째 별! 도움 지도 완성!</div>
+</section>
+
+<!-- ===== MISSION 04 ===== -->
+<section id="m4">
+  <span class="mission-tag">MISSION 04 · 게임으로 익히기</span>
+  <h2>용기 있는 선택 미션 🤝</h2>
+  <p>12가지 상황에서 더 용기 있는 선택을 골라 보세요. <b>10개 이상</b> 맞히면 별 획득!</p>
+  <div id="gameBox"></div>
+  <p class="score" id="gameScore"></p>
+  <button class="btn sub" onclick="initGame()">다시 도전 ↻</button>
+  <div class="done-msg" id="d4">🎉 네 번째 별을 획득했어요!</div>
+</section>
+
+<!-- ===== MISSION 05 ===== -->
+<section id="m5">
+  <span class="mission-tag">MISSION 05 · 실력 확인</span>
+  <h2>OX로 확인해요 🧠</h2>
+  <p>총 40문항 중 매번 <b>15문제</b>가 무작위로 나와요. <b>12개 이상</b> 맞히면 별 획득! 다시 하면 새 문제가 나와요.</p>
+  <div class="gameCard" id="oxCard">시작 버튼을 눌러 주세요!</div>
+  <div class="bigBtns" id="oxBtns" style="display:none;">
+    <button class="sbA" onclick="oxPick(true)">⭕ 맞아요</button>
+    <button class="sbB" onclick="oxPick(false)">❌ 틀려요</button>
+  </div>
+  <p class="feed" id="oxFeed"></p>
+  <p class="score" id="oxScoreT"></p>
+  <button class="btn" id="oxStart" onclick="initOX()">OX 시작! ▶</button>
+  <div class="done-msg" id="d5">🎉 다섯 번째 별을 획득했어요!</div>
+</section>
+
+<!-- ===== MISSION 06 ===== -->
+<section id="m6">
+  <span class="mission-tag">MISSION 06 · 낱말 골든벨</span>
+  <h2>낱말 골든벨 🔔</h2>
+  <p>설명에 맞는 낱말이나 번호를 직접 써 보세요. 막히면 힌트! <b>10문제 모두</b> 맞히면 별 획득!
+  <span class="score" id="bellCount">맞힌 문제: 0 / 10</span></p>
+  <div id="bellBox"></div>
+  <div class="done-msg" id="d6">🎉 여섯 번째 별! 골든벨을 울렸어요! 🔔</div>
+</section>
+
+<!-- ===== MISSION 07 ===== -->
+<section id="m7">
+  <span class="mission-tag">MISSION 07 · 스피드 복습</span>
+  <h2>⚡ 60초 스피드 복습 ⚡</h2>
+  <p>오늘 배운 내용을 60초 안에 빠르게 복습해요! 연속 정답이면 콤보 보너스(3콤보마다 +1점). <b>10점 이상</b>이면 별 획득!</p>
+  <div class="speed-top">
+    <div class="timer" id="spTimer">⏱ 60초</div>
+    <div class="score" id="spScore">점수: 0점</div>
+    <div class="combo" id="spCombo"></div>
+  </div>
+  <div class="helpQ" id="spQ"><div class="big">⚡</div><div class="qt">시작 버튼을 누르면 바로 출발!</div></div>
+  <div class="opts" id="spOpts" style="grid-template-columns:repeat(3,1fr);"></div>
+  <p class="score" id="spResult"></p>
+  <button class="btn" id="spStart" onclick="startSpeed()">스피드 복습 시작! 🚀</button>
+  <div class="done-msg" id="d7">🎉 일곱 번째 별을 획득했어요!</div>
+</section>
+
+<!-- ===== MISSION 08 ===== -->
+<section id="m8">
+  <span class="mission-tag">MISSION 08 · 마음에 새기기</span>
+  <h2>나의 용기 카드 만들기 💌</h2>
+  <div class="speech"><div class="face">🐻</div>
+    <p><b>마지막 미션이에요!</b> 오늘 배운 것을 나만의 용기 카드에 담아요. 힘든 일이 생겼을 때 꺼내 볼 수 있는, 나를 지켜 주는 카드예요.</p></div>
+
+  <p><b>1. 힘든 일이 생기면 내가 이야기할 수 있는 사람을 골라 보세요. (여러 개 가능)</b></p>
+  <div class="tags" id="whoTags">
+    <label><input type="checkbox" value="담임 선생님">담임 선생님</label>
+    <label><input type="checkbox" value="보건·상담 선생님">보건·상담 선생님</label>
+    <label><input type="checkbox" value="부모님·보호자">부모님·보호자</label>
+    <label><input type="checkbox" value="친척 어른">친척 어른</label>
+    <label><input type="checkbox" value="112·129·1388">112·129·1388</label>
+  </div>
+  <p><b>2. 나에게, 그리고 힘들어하는 친구에게 해 주고 싶은 말을 써 보세요.</b></p>
+  <textarea id="msg" rows="2" placeholder="예) 네 잘못이 아니야. 말하는 건 용기 있는 거야. 내가 같이 가 줄게."></textarea>
+  <p><b>3. 내 이름</b></p>
+  <input type="text" id="resName" placeholder="이름을 적어 주세요">
+  <button class="btn" onclick="makeCard()">나의 용기 카드 만들기 ✨</button>
+
+  <div id="courageCard">
+    <h3>💌 나를 지키는 용기 카드 💌</h3>
+    <div id="cardBody"></div>
+    <br><button class="btn sub" onclick="window.print()">카드 인쇄하기 🖨️</button>
+  </div>
+  <div class="done-msg" id="d8">🎉 여덟 번째 별! 모든 미션 완료! 🏆</div>
+
+  <div class="heart-box">
+    <b>🐻 포근이의 마지막 인사</b>
+    <p>혹시 오늘 배운 내용이 나의 이야기 같다고 느껴졌다면, 수업이 끝난 뒤 선생님께 살짝 와서 말해 주세요. 쪽지도 좋아요. <b>선생님은 언제나 여러분 편이에요.</b></p>
+  </div>
+</section>
+
+<footer>나를 지키는 용기 교실 · 초등학교 4학년 아동학대 예방교육 (가정폭력의 의미와 도움받는 방법)</footer>
+</div>
+
+<script>
+/* ===== 공통 ===== */
+const TOTAL=8, got=Array(TOTAL).fill(false);
+const shuffle=a=>[...a].sort(()=>Math.random()-0.5);
+function complete(n,btn){
+  if(got[n-1]) return;
+  got[n-1]=true;
+  if(btn) btn.disabled=true;
+  document.getElementById('d'+n).style.display='block';
+  const c=got.filter(Boolean).length;
+  document.getElementById('gauge').style.width=(c/TOTAL*100)+'%';
+  document.getElementById('starBox').textContent='★'.repeat(c)+'☆'.repeat(TOTAL-c);
+}
+
+/* ===== 2지선다 공통 렌더러 ===== */
+function renderAB(boxId,data,passN,mission,scoreId){
+  const box=document.getElementById(boxId); box.innerHTML='';
+  document.getElementById(scoreId).textContent='';
+  let score=0, answered=0;
+  data.forEach((d,i)=>{
+    const div=document.createElement('div');
+    const p=document.createElement('p');
+    p.innerHTML='<b>'+(i+1)+'. '+d[0]+'</b>'; p.style.marginTop='14px';
+    div.appendChild(p);
+    const ex=document.createElement('p'); ex.className='explain';
+    let done=false;
+    const mk=(txt,ok)=>{
+      const b=document.createElement('button'); b.className='choice'; b.textContent=txt;
+      b.onclick=()=>{
+        if(done) return; done=true; answered++;
+        b.classList.add(ok?'ok':'no');
+        ex.style.display='block';
+        ex.innerHTML=(ok?'✅ <b>잘 선택했어요!</b> ':'❌ <b>다시 생각해 봐요.</b> ')+d[3];
+        if(ok) score++;
+        if(answered===data.length){
+          const el=document.getElementById(scoreId);
+          el.textContent='결과: '+data.length+'문제 중 '+score+'개!'+
+            (score>=passN?' 별 획득! 🏆':' '+passN+'개 이상이면 성공! 다시 도전해요.');
+          if(score>=passN) complete(mission);
+        }
+      };
+      return b;
+    };
+    const okB=mk(d[1],true), noB=mk(d[2],false);
+    if(Math.random()<0.5){div.appendChild(okB);div.appendChild(noB);}
+    else{div.appendChild(noB);div.appendChild(okB);}
+    div.appendChild(ex); box.appendChild(div);
+  });
+}
+
+/* ===== 미션2: 신호 찾기 10문제 ===== */
+const sigData=[
+['친구 서연이가 자주 멍이 들어서 오고 "집에 가기 싫어"라며 혼자 울어요.','도움이 필요한 신호일 수 있어요. 이야기를 들어 주고 선생님께 알려요.','남의 집 일이니까 모른 척하는 게 예의예요.','모른 척하면 친구는 계속 힘들어요. 어른에게 알리는 것이 친구를 지키는 길이에요.'],
+['민호가 한겨울에도 얇은 옷만 입고, 아침을 자주 굶고 와요.','돌봄을 제대로 받지 못하는 신호일 수 있으니 선생님께 걱정을 전해요.','옷 입는 건 민호의 취향이니 신경 쓰지 않아요.','계절에 안 맞는 옷, 자주 굶는 것은 방임의 신호일 수 있어요.'],
+['친구가 어른의 큰 소리나 손짓에 깜짝깜짝 심하게 놀라요.','마음이 다쳤다는 신호일 수 있으니 따뜻하게 대하고 어른과 상의해요.','겁쟁이라고 놀리며 장난쳐요.','심하게 무서워하는 모습은 도움이 필요한 신호일 수 있어요. 놀리면 더 큰 상처가 돼요.'],
+['친구가 "아빠가 엄마를 때리는 걸 봤어"라고 말했어요.','직접 맞지 않았어도 보는 것만으로 마음이 다쳐요. 어른에게 알려요.','직접 맞은 게 아니니까 괜찮다고 말해요.','가정폭력을 지켜보는 것도 아이의 마음을 다치게 해요. 도움이 필요한 일이에요.'],
+['친구 몸의 상처를 물어보니 "그냥 넘어졌어"라며 말을 돌려요.','꼬치꼬치 캐묻지 말고, 걱정된다는 마음만 전하고 선생님께 알려요.','사실대로 말할 때까지 계속 캐물어요.','캐물으면 친구가 더 움츠러들어요. 내 걱정을 선생님께 전하는 것으로 충분해요.'],
+['평소 밝던 친구가 갑자기 말이 없어지고 표정이 어두워졌어요.','"요즘 힘든 일 있어? 내가 들어 줄게"라고 관심을 보여요.','기분 탓이겠지 하고 그냥 지나가요.','갑작스러운 변화도 신호일 수 있어요. 들어 주는 것만으로 큰 힘이 돼요.'],
+['어른이 나를 때려서 몸에 상처가 났어요.','내 잘못이 아니라고 기억하고, 믿을 수 있는 어른에게 말해요.','내가 잘못해서 그런 거니까 아무에게도 말하지 않아요.','어떤 이유로도 때리는 것은 안 돼요. 그건 절대 내 잘못이 아니에요.'],
+['친구가 "말하면 더 혼난대. 그러니까 비밀이야"라고 해요.','그래도 어른의 도움이 친구의 안전을 지켜 줘요. 선생님께 알려요.','더 혼날 수 있으니 말하지 않는 게 돕는 거예요.','어른들이 돕기 시작하면 친구는 더 안전해져요. 안전이 비밀보다 먼저예요.'],
+['친구의 힘든 일을 알게 됐어요. 어떻게 해야 할까요?','소문내지 않고, 믿을 수 있는 어른에게만 조용히 알려요.','반 친구들 모두에게 알려서 다 같이 도와요.','소문이 나면 친구가 더 상처받아요. 어른에게만 알리는 것이 바른 방법이에요.'],
+['신호를 발견했지만 확실하지 않아서 망설여져요.','확신이 없어도 걱정되면 어른과 상의해요. 아니면 다행인 거예요.','100% 확실해질 때까지 기다려요.','틀려도 괜찮아요. 걱정될 때 바로 상의하는 것이 친구를 지키는 길이에요.']
+];
+function initSig(){ renderAB('sigBox',shuffle(sigData),8,2,'sigScore'); }
+initSig();
+
+/* ===== 미션3: 도움 연결 20문항 풀 ===== */
+const helpData=[
+['🚨','지금 당장 누군가 다치고 있어서 매우 위급해요!','112 (경찰)',['112 (경찰)','1388','보건 선생님','친구']],
+['😢','집안일로 마음이 힘든데 누군가와 이야기하고 싶어요.','1388 (청소년 상담)',['1388 (청소년 상담)','119 (소방서)','114','가게 아저씨']],
+['🏫','학교에서 가장 가까이에서 바로 도와줄 수 있는 어른은?','담임·보건 선생님',['담임·보건 선생님','연예인','택배 기사님','모르는 어른']],
+['🩹','친구 몸에 이상한 멍이 자주 보여서 걱정돼요.','선생님께 알리기',['선생님께 알리기','소문내기','모른 척하기','친구를 다그치기']],
+['📱','전화로 말하기가 무서워요. 다른 방법은?','문자·쪽지로 알리기',['문자·쪽지로 알리기','아무에게도 말 안 하기','혼자 참기','어른 될 때까지 기다리기']],
+['🍚','아동의 돌봄·복지에 대해 상담할 수 있는 번호는?','129 (보건복지상담센터)',['129 (보건복지상담센터)','111','123','000']],
+['🌙','밤늦게 혼자 무섭고 불안한 마음이 들어요.','1388에 전화·문자 (24시간)',['1388에 전화·문자 (24시간)','아침까지 혼자 참기','게임으로 잊기','모르는 사람에게 말하기']],
+['🏠','이웃집에서 매일 아이 우는 소리와 큰 소리가 들려요.','112에 신고하기',['112에 신고하기','직접 찾아가 따지기','모른 척하기','소문내기']],
+['🤐','아무도 모르게 조용히 상담받고 싶어요.','상담 선생님께 따로 말하기',['상담 선생님께 따로 말하기','반 전체 앞에서 발표하기','SNS에 올리기','참기']],
+['📖','보건 선생님이 안 계실 때는 누구에게?','담임 선생님',['담임 선생님','경비 아저씨','지나가는 사람','아무에게도 안 함']],
+['🧸','어린 동생이 돌봄을 받지 못하는 것 같아요.','믿을 수 있는 어른께 알리기',['믿을 수 있는 어른께 알리기','동생을 혼내기','내가 다 키우기','모른 척하기']],
+['☎️','112에 전화하면 누가 도와주러 오나요?','경찰',['경찰','집배원','운전기사','의사 선생님만']],
+['💬','1388은 어떤 전화인가요?','청소년 상담 전화',['청소년 상담 전화','음식 주문 전화','전화번호 안내','날씨 안내']],
+['🕐','1388은 언제 이용할 수 있나요?','24시간 언제나',['24시간 언제나','점심시간에만','주말에만','방학에만']],
+['🧑‍🏫','선생님께 직접 말하기 어려울 때 전할 방법은?','쪽지나 편지로 전하기',['쪽지나 편지로 전하기','포기하기','영원히 비밀로 하기','화내기']],
+['🚪','한 어른에게 말했는데 도와주지 않았어요.','다른 어른에게 다시 말하기',['다른 어른에게 다시 말하기','포기하고 참기','다시는 말 안 하기','어른 탓만 하기']],
+['👀','친구가 "집에 가기 싫어"라며 자주 울어요.','이야기를 들어 주고 선생님께 알리기',['이야기를 들어 주고 선생님께 알리기','왜 우냐고 다그치기','모른 척하기','놀리기']],
+['🆘','지금 당장은 아니지만 계속 걱정되는 일이 있어요.','129나 1388에 상담하기',['129나 1388에 상담하기','잊어버리려 노력하기','어른 될 때까지 기다리기','혼자 해결하기']],
+['👨‍👩‍👧','선생님 말고 도움을 줄 수 있는 어른은?','믿을 수 있는 친척 어른',['믿을 수 있는 친척 어른','모르는 어른 아무나','인터넷 친구','없음']],
+['📝','신고하면 내 이름이 알려질까 봐 걱정돼요.','신고한 사람은 비밀로 보호돼요',['신고한 사람은 비밀로 보호돼요','이름이 방송에 나와요','학교에 소문나요','벌을 받아요']]
+];
+let hQueue=[],hIdx=0,hScore=0;
+function initHelp(){
+  hQueue=shuffle(helpData).slice(0,10);
+  hIdx=0; hScore=0;
+  document.getElementById('hStart').style.display='none';
+  document.getElementById('hScore').textContent='';
+  document.getElementById('hFeed').textContent='';
+  showHelp();
+}
+function showHelp(){
+  const q=hQueue[hIdx];
+  document.getElementById('hQ').innerHTML='<div class="big">'+q[0]+'</div><div class="qt">Q'+(hIdx+1)+'/10. '+q[1]+'</div>';
+  const opts=shuffle(q[3]);
+  const box=document.getElementById('hOpts'); box.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button'); b.textContent=o;
+    b.onclick=()=>{
+      const ok=o===q[2];
+      b.classList.add(ok?'flash-ok':'flash-no');
+      if(ok) hScore++;
+      document.getElementById('hFeed').innerHTML=ok?'✅ <b>잘 연결했어요!</b>':'❌ 정답은 「'+q[2]+'」 이에요.';
+      hIdx++;
+      setTimeout(()=>{
+        if(hIdx<hQueue.length) showHelp();
+        else{
+          document.getElementById('hOpts').innerHTML='';
+          document.getElementById('hQ').innerHTML='<div class="big">🏁</div><div class="qt">연결 게임 끝!</div>';
+          const s=document.getElementById('hStart');
+          s.style.display='inline-block'; s.textContent='새 문제로 다시 도전 ↻';
+          document.getElementById('hScore').textContent='📞 10문제 중 '+hScore+'개 정답!'+(hScore>=8?' 별 획득! 🏆':' 8개 이상이면 성공!');
+          if(hScore>=8) complete(3);
+        }
+      },600);
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ===== 미션4: 선택 미션 12문제 ===== */
+const gameData=[
+['친한 친구가 "우리 집 이야기, 절대 비밀이야"라며 집에서 맞은 이야기를 했어요.','친구의 안전을 위해 선생님께는 꼭 알려요.','약속했으니까 아무에게도 말하지 않아요.','친구의 안전이 비밀 약속보다 중요해요. 이런 알림은 배신이 아니라 친구를 지키는 일이에요.'],
+['어른이 "이건 사랑의 매야. 네가 잘못해서 맞는 거야"라고 말해요.','어떤 이유로도 때리는 것은 안 되는 일이고, 내 잘못이 아니라고 기억해요.','내가 잘못했으니 맞는 게 당연하다고 생각해요.','훈육이라는 이름이라도 다치게 하면 안 돼요. 법도 그렇게 정하고 있어요.'],
+['용기 내서 한 어른에게 말했는데 "별일 아니야"라며 도와주지 않았어요.','포기하지 않고 다른 어른이나 112·1388에 다시 말해요.','어쩔 수 없다고 생각하고 그냥 참아요.','도와줄 어른을 만날 때까지 말하는 것이 진짜 용기예요.'],
+['어른이 "오늘 일은 아무에게도 말하지 마"라고 무섭게 말했어요.','안전과 관련된 비밀은 지키지 않아도 돼요. 믿을 수 있는 어른에게 말해요.','무서우니까 시키는 대로 평생 비밀로 해요.','나를 다치게 하는 일을 숨기라는 약속은 지킬 필요가 없는 약속이에요.'],
+['길에서 어른이 아이를 심하게 때리는 것을 봤어요.','안전한 곳에서 112에 신고하거나 주변 어른에게 알려요.','무서우니까 빨리 지나가고 잊어버려요.','직접 말리면 위험할 수 있어요. 안전한 곳에서 어른·경찰에게 알리는 게 가장 좋아요.'],
+['선생님께 말씀드렸는데 상황이 바로 바뀌지 않았어요.','시간이 걸릴 수 있어요. 계속 믿을 수 있는 어른과 상의해요.','말해도 소용없다고 생각하고 포기해요.','어른들이 돕는 데는 시간이 걸리기도 해요. 포기하지 않는 게 중요해요.'],
+['친구가 울면서 힘든 이야기를 시작했어요.','끝까지 들어 주고 "네 잘못이 아니야"라고 말해 줘요.','"별일 아니네"라며 말을 끊어요.','들어 주는 것만으로도 큰 힘이 돼요. 판단하지 말고 끝까지 들어 줘요.'],
+['밤에 집에서 무서운 일이 있어 불안해요. 전화는 못 하겠어요.','1388에 문자로 이야기해요.','아무것도 하지 않고 혼자 견뎌요.','1388은 24시간 문자 상담도 돼요. 혼자 견디지 않아도 돼요.'],
+['친구가 "나 때문에 부모님이 싸우는 것 같아"라며 자책해요.','"어른들의 문제는 네 잘못이 아니야"라고 말해 줘요.','"네가 더 착하게 굴면 안 싸우실 거야"라고 말해요.','어른들 사이의 일은 절대 아이의 잘못이 아니에요. 자책하지 않게 도와줘요.'],
+['신고하면 가족이 모두 혼날까 봐 걱정돼서 망설여져요.','도움 기관은 벌주는 곳이 아니라 가족이 회복하도록 돕는 곳이에요. 말해요.','가족을 지키려면 끝까지 숨겨야 해요.','도움을 요청하는 것은 가족을 지키는 일이기도 해요. 전문가들이 함께 도와줘요.'],
+['내가 실수를 한 날, 어른이 화를 내며 나를 때렸어요.','실수했더라도 때리는 것은 안 되는 일이에요. 믿을 수 있는 어른에게 말해요.','실수한 내 잘못이니까 맞아도 된다고 생각해요.','잘못은 말로 가르쳐야 해요. 어떤 실수도 맞을 이유가 되지 않아요.'],
+['친구가 도움을 요청하고 싶은데 부끄럽다고 해요.','"내가 같이 가 줄게"라고 말하고 함께 선생님께 가요.','"부끄러우면 하지 마"라고 말해요.','함께 가 주는 것이 가장 큰 응원이에요. 도움 요청은 부끄러운 일이 아니에요.']
+];
+function initGame(){ renderAB('gameBox',shuffle(gameData),10,4,'gameScore'); }
+initGame();
+
+/* ===== 미션5: OX 40문항 풀 ===== */
+const oxData=[
+['가정폭력은 가족 사이에서 일어나는 폭력을 말한다.',true,'가족 사이라도 폭력은 폭력이에요.'],
+['훈육을 위해서라면 아이를 때려도 괜찮다.',false,'어떤 이유로도 안 돼요. 법으로도 금지되어 있어요.'],
+['밥을 주지 않고 내버려 두는 것도 학대(방임)다.',true,'돌보지 않는 것도 학대의 한 종류예요.'],
+['학대를 당하는 것은 아이가 잘못했기 때문이다.',false,'절대 아니에요. 어떤 경우에도 아이의 잘못이 아니에요.'],
+['아동학대를 보거나 알게 되면 112에 신고할 수 있다.',true,'위급할 때는 112! 어린이도 신고할 수 있어요.'],
+['친구의 힘든 비밀은 무슨 일이 있어도 지켜야 한다.',false,'안전과 관련된 일은 어른에게 알리는 것이 친구를 지키는 거예요.'],
+['마음을 다치게 하는 심한 말도 학대가 될 수 있다.',true,'정서 학대예요. 마음의 상처도 몸의 상처만큼 아파요.'],
+['한 번 말해서 도움을 못 받으면 포기해야 한다.',false,'포기하지 말고 다른 어른, 다른 기관에 다시 말해요.'],
+['아동은 18세 미만의 사람을 말한다.',true,'법에서 아동은 18세 미만이에요.'],
+['어린이는 아직 어려서 신고를 할 수 없다.',false,'어린이도 112에 신고하고 1388에 상담할 수 있어요.'],
+['가족이 맞는 모습을 보는 것만으로도 아이는 마음을 다친다.',true,'지켜보는 것도 큰 상처가 돼요. 도움을 요청해야 하는 일이에요.'],
+['겁주기, 무시하기는 때리는 게 아니니까 학대가 아니다.',false,'마음을 다치게 하는 정서 학대예요.'],
+['1388은 청소년을 위한 상담 전화다.',true,'고민이 있을 때 전화·문자로 이야기할 수 있어요.'],
+['신고나 상담은 꼭 전화로만 할 수 있다.',false,'문자나 쪽지로도 할 수 있어요.'],
+['말하는 것은 고자질이 아니라 용기다.',true,'나와 가족을 지키는 용기예요.'],
+['학대는 모르는 사람만 하고 가족은 하지 않는다.',false,'가까운 사람 사이에서도 일어날 수 있어요. 그래서 더 잘 알아야 해요.'],
+['선생님께 쪽지로 알리는 것도 좋은 방법이다.',true,'말하기 어려우면 쪽지·편지도 좋아요.'],
+['설명하기 어려운 멍이 자주 보이는 친구는 도움이 필요한 신호일 수 있다.',true,'혼자 판단하지 말고 선생님께 알려요.'],
+['"사랑의 매"는 사랑이니까 법으로 허용된다.',false,'우리나라 법은 아동을 때리는 것을 금지하고 있어요.'],
+['129는 보건복지상담센터 번호다.',true,'학대·돌봄에 대해 상담할 수 있어요.'],
+['아파도 병원에 데려가지 않는 것은 학대가 아니다.',false,'돌보지 않고 내버려 두는 방임이에요.'],
+['싫다고 했는데 몸을 함부로 만지는 것은 학대다.',true,'성 학대예요. 바로 믿을 수 있는 어른에게 말해요.'],
+['학대받은 아이는 부끄러워해야 한다.',false,'부끄러워할 사람은 아이가 아니에요. 아이는 보호받아야 해요.'],
+['보건 선생님, 상담 선생님도 나를 도와줄 수 있다.',true,'학교 안에는 도와줄 어른이 여러 명 있어요.'],
+['친구를 도우려면 반 전체에 소문을 내야 한다.',false,'소문은 친구에게 상처가 돼요. 어른에게만 알려요.'],
+['1388은 24시간 언제든지 이용할 수 있다.',true,'밤에도, 주말에도 이야기할 수 있어요.'],
+['집안일은 다른 사람이 도와줄 수 없는 일이다.',false,'전문 기관과 어른들이 도와줄 수 있고, 도와야 하는 일이에요.'],
+['"네 잘못이 아니야"는 힘든 친구에게 힘이 되는 말이다.',true,'가장 먼저 해 줄 수 있는 따뜻한 말이에요.'],
+['어른이 하는 일은 무엇이든 참아야 한다.',false,'나를 다치게 하는 일은 참지 말고 알려야 해요.'],
+['학교에 보내지 않고 내버려 두는 것도 방임이다.',true,'교육받을 기회를 주지 않는 것도 방임이에요.'],
+['학대를 봐도 무서우니까 모른 척하는 게 가장 안전하다.',false,'안전한 곳에서 112에 알리는 것이 바른 행동이에요.'],
+['지금 당장 위험할 때는 112에 가장 먼저 전화한다.',true,'위급 상황에서는 112가 가장 빨라요.'],
+['도움을 요청하면 우리 가족이 모두 벌을 받으니 말하면 안 된다.',false,'도움 기관은 가족이 회복하도록 돕는 곳이에요.'],
+['믿을 수 있는 어른에게 여러 번 말해도 괜찮다.',true,'해결될 때까지 몇 번이고 말해도 돼요.'],
+['몸의 상처만 학대이고 마음의 상처는 학대가 아니다.',false,'정서 학대도 분명한 학대예요.'],
+['친척 어른도 내가 이야기할 수 있는 믿을 만한 사람이 될 수 있다.',true,'할머니, 할아버지, 이모, 삼촌도 나를 도울 수 있어요.'],
+['무서워서 바로 말하지 못했다면 이제 와서 말할 수 없다.',false,'언제 말해도 늦지 않아요. 지금 말해도 충분히 용기 있는 거예요.'],
+['신고한 사람이 누구인지는 비밀로 보호된다.',true,'안심하고 알릴 수 있도록 신고자는 보호돼요.'],
+['학대는 시간이 지나면 저절로 해결된다.',false,'저절로 해결되지 않아요. 어른들의 도움이 필요해요.'],
+['힘든 마음을 글로 적어 선생님께 전하는 것도 좋은 방법이다.',true,'말로 하기 어려우면 글로 전해도 똑같이 소중한 용기예요.']
+];
+let oxQ=[],oxIdx=0,oxScore=0;
+function initOX(){
+  oxQ=shuffle(oxData).slice(0,15);
+  oxIdx=0; oxScore=0;
+  document.getElementById('oxStart').style.display='none';
+  document.getElementById('oxBtns').style.display='flex';
+  document.getElementById('oxScoreT').textContent='';
+  document.getElementById('oxFeed').textContent='';
+  showOX();
+}
+function showOX(){
+  document.getElementById('oxCard').textContent='Q'+(oxIdx+1)+'/15. '+oxQ[oxIdx][0];
+}
+function oxPick(ans){
+  const q=oxQ[oxIdx]; const ok=q[1]===ans;
+  if(ok) oxScore++;
+  document.getElementById('oxFeed').innerHTML=(ok?'✅ <b>정답!</b> ':'❌ <b>아쉬워요.</b> ')+q[2];
+  oxIdx++;
+  if(oxIdx<oxQ.length) showOX();
+  else{
+    document.getElementById('oxBtns').style.display='none';
+    document.getElementById('oxCard').textContent='OX 끝!';
+    const b=document.getElementById('oxStart');
+    b.style.display='inline-block'; b.textContent='새 문제로 다시 도전 ↻';
+    document.getElementById('oxScoreT').textContent='🧠 15문제 중 '+oxScore+'개 정답!'+(oxScore>=12?' 별 획득! 🏆':' 12개 이상이면 성공!');
+    if(oxScore>=12) complete(5);
+  }
+}
+
+/* ===== 미션6: 낱말 골든벨 10문제 ===== */
+const bellData=[
+['가족 구성원 사이에서 일어나는 폭력을 무엇이라고 할까요?',['가정폭력']],
+['어른이 아동의 몸과 마음을 다치게 하거나 돌보지 않고 내버려 두는 것은?',['아동학대','학대']],
+['밥을 주지 않거나 아파도 병원에 데려가지 않는 학대의 종류는?',['방임']],
+['심한 말이나 겁주기로 마음을 다치게 하는 학대의 종류는?',['정서학대','정서 학대','정서']],
+['때리거나 꼬집어서 몸을 다치게 하는 학대의 종류는?',['신체학대','신체 학대','신체']],
+['위급할 때 가장 먼저 거는 전화번호는? (숫자)',['112']],
+['24시간 이용할 수 있는 청소년 상담 전화번호는? (숫자)',['1388']],
+['학대·돌봄에 대해 상담할 수 있는 보건복지상담센터 번호는? (숫자)',['129']],
+['말하는 것은 고자질이 아니라 ○○예요. (두 글자)',['용기']],
+['법에서 아동은 몇 세 미만일까요? (숫자만)',['18','18세']]
+];
+let bellSolved=0;
+function renderBell(){
+  const box=document.getElementById('bellBox');
+  bellData.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='bell-q';
+    d.innerHTML='<p><b>'+(i+1)+'. '+q[0]+'</b></p>'
+      +'<div class="bell-row"><input type="text" id="bi'+i+'" placeholder="정답을 쓰고 확인!">'
+      +'<button class="btn sub" onclick="bellCheck('+i+')">확인</button>'
+      +'<button class="btn sub" onclick="bellHint('+i+')">힌트 💡</button></div>'
+      +'<p class="bell-feed" id="bf'+i+'"></p>';
+    box.appendChild(d);
+    d.querySelector('input').addEventListener('keydown',e=>{ if(e.key==='Enter') bellCheck(i); });
+  });
+}
+function bellCheck(i){
+  const inp=document.getElementById('bi'+i);
+  if(inp.disabled) return;
+  const val=inp.value.replace(/\s/g,'');
+  const fb=document.getElementById('bf'+i);
+  if(bellData[i][1].some(a=>a.replace(/\s/g,'')===val)){
+    fb.innerHTML='✅ <b>정답! 딩동댕~ 🔔</b>';
+    inp.disabled=true; inp.style.borderColor='#43c66f';
+    bellSolved++;
+    document.getElementById('bellCount').textContent='맞힌 문제: '+bellSolved+' / 10';
+    if(bellSolved===10) complete(6);
+  } else fb.innerHTML='❌ 다시 생각해 보세요! 막히면 힌트 버튼!';
+}
+function bellHint(i){
+  const a=bellData[i][1][0];
+  document.getElementById('bf'+i).innerHTML='💡 힌트: '+a.length+'글자, 첫 글자는 <b>"'+a[0]+'"</b>!';
+}
+renderBell();
+
+/* ===== 미션7: 스피드 복습 ===== */
+const speedPool=[
+['🚨','위급할 때 가장 먼저 거는 번호는?','112',['112','129','114']],
+['💙','보건복지 상담 번호는?','129',['129','131','120']],
+['📞','24시간 청소년 상담 전화는?','1388',['1388','1588','1399']],
+['🏠','가족 사이에서 일어나는 폭력은?','가정폭력',['가정폭력','학교폭력','사이버폭력']],
+['🧒','아동의 몸과 마음을 다치게 하는 것은?','아동학대',['아동학대','훈육','장난']],
+['🍚','돌보지 않고 내버려 두는 학대는?','방임',['방임','관심','휴식']],
+['💔','심한 말로 마음을 다치게 하는 학대는?','정서 학대',['정서 학대','신체 학대','방임']],
+['✋','때려서 몸을 다치게 하는 학대는?','신체 학대',['신체 학대','정서 학대','방임']],
+['💪','말하는 것은 고자질이 아니라?','용기',['용기','겁','실수']],
+['🏫','학교에서 가장 가까운 도움 어른은?','선생님',['선생님','연예인','모르는 어른']],
+['👮','112에 전화하면 와 주는 사람은?','경찰',['경찰','집배원','요리사']],
+['🔢','법에서 아동은 몇 세 미만?','18세 미만',['18세 미만','10세 미만','25세 미만']],
+['💬','힘든 친구에게 먼저 해 줄 말은?','네 잘못이 아니야',['네 잘못이 아니야','네가 참아','비밀로 해']],
+['📝','전화가 무서울 때 쓸 수 있는 방법은?','문자·쪽지',['문자·쪽지','포기하기','혼자 참기']],
+['🙅','학대는 아이의 잘못일까요?','절대 아니에요',['절대 아니에요','조금은 맞아요','아이 탓이에요']],
+['🔁','한 번 말해서 도움을 못 받으면?','다른 어른에게 또 말해요',['다른 어른에게 또 말해요','포기해요','참아요']],
+['🤫','안전과 관련된 비밀 약속은?','지키지 않아도 돼요',['지키지 않아도 돼요','꼭 지켜요','평생 숨겨요']],
+['👀','친구 몸의 이상한 멍을 발견하면?','선생님께 알려요',['선생님께 알려요','소문내요','모른 척해요']]
+];
+let spScore=0,spCombo=0,spTime=60,spTimerId=null,spPlaying=false,spQueue=[];
+function startSpeed(){
+  spScore=0; spCombo=0; spTime=60; spPlaying=true;
+  spQueue=shuffle(speedPool);
+  document.getElementById('spStart').style.display='none';
+  document.getElementById('spResult').textContent='';
+  document.getElementById('spScore').textContent='점수: 0점';
+  document.getElementById('spCombo').textContent='';
+  clearInterval(spTimerId);
+  document.getElementById('spTimer').textContent='⏱ 60초';
+  spTimerId=setInterval(()=>{
+    spTime--;
+    const t=document.getElementById('spTimer');
+    t.textContent='⏱ '+spTime+'초';
+    t.classList.toggle('danger',spTime<=10);
+    if(spTime<=0) endSpeed();
+  },1000);
+  nextSpeed();
+}
+function nextSpeed(){
+  if(!spPlaying) return;
+  if(spQueue.length===0) spQueue=shuffle(speedPool);
+  const q=spQueue.pop();
+  document.getElementById('spQ').innerHTML='<div class="big">'+q[0]+'</div><div class="qt">'+q[1]+'</div>';
+  const box=document.getElementById('spOpts'); box.innerHTML='';
+  shuffle(q[3]).forEach(o=>{
+    const b=document.createElement('button'); b.textContent=o;
+    b.onclick=()=>{
+      if(!spPlaying) return;
+      const ok=o===q[2];
+      b.classList.add(ok?'flash-ok':'flash-no');
+      if(ok){
+        spScore++; spCombo++;
+        if(spCombo%3===0){ spScore++; document.getElementById('spCombo').textContent='🔥 '+spCombo+'콤보! 보너스 +1점!'; }
+        else document.getElementById('spCombo').textContent=spCombo>=2?('🔥 '+spCombo+'콤보!'):'';
+      } else { spCombo=0; document.getElementById('spCombo').textContent='💧 괜찮아요, 다음 문제!'; }
+      document.getElementById('spScore').textContent='점수: '+spScore+'점';
+      setTimeout(nextSpeed,250);
+    };
+    box.appendChild(b);
+  });
+}
+function endSpeed(){
+  spPlaying=false; clearInterval(spTimerId);
+  document.getElementById('spOpts').innerHTML='';
+  document.getElementById('spQ').innerHTML='<div class="big">🏁</div><div class="qt">시간 종료!</div>';
+  const btn=document.getElementById('spStart');
+  btn.style.display='inline-block'; btn.textContent='다시 도전! 🚀';
+  document.getElementById('spResult').textContent='⚡ 최종 점수: '+spScore+'점 — '+(spScore>=10?'별 획득! 🏆':'10점 이상이면 성공! 다시 도전해요.');
+  if(spScore>=10) complete(7);
+}
+
+/* ===== 미션8: 용기 카드 ===== */
+function makeCard(){
+  const name=document.getElementById('resName').value.trim();
+  const msg=document.getElementById('msg').value.trim();
+  const whos=[...document.querySelectorAll('#whoTags input:checked')].map(c=>c.value);
+  if(!name){ alert('이름을 적어 주세요!'); return; }
+  if(whos.length===0){ alert('이야기할 수 있는 사람을 한 명 이상 골라 주세요!'); return; }
+  document.getElementById('cardBody').innerHTML=
+    '<p style="font-size:15px;">힘든 일이 생기면 나는 이 사람들에게 이야기할 거예요.</p>'
+    +'<p style="font-size:16px; margin:8px 0;"><b>'+whos.join(' · ')+'</b></p>'
+    +(msg?'<p style="font-size:15px;">💬 "'+msg+'"</p>':'')
+    +'<p style="margin-top:10px; font-size:14px;">🚨 긴급 112 · 💙 상담 129 · 📞 청소년 전화 1388</p>'
+    +'<p style="font-size:15px; margin-top:8px;"><b>그건 절대 내 잘못이 아니에요. 말하는 것은 용기예요.</b></p>'
+    +'<p style="margin-top:12px;">'+new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})+'</p>'
+    +'<p style="font-size:19px;"><b>'+name+'</b></p><p>🐻 용기 곰 포근이 드림</p>';
+  document.getElementById('courageCard').style.display='block';
+  complete(8);
+}
+</script>
+</body>
+</html>
